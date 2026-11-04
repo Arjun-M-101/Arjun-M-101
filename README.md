@@ -5,21 +5,27 @@
 </p>
 
 <h1 align="center">Hello <img src="https://raw.githubusercontent.com/MartinHeinz/MartinHeinz/master/wave.gif" width="30px"> I'm Arjun</h1>
-<h3 align="center">DBA ➔ Data Engineer</h3>
+<h3 align="center">Data Engineer · AWS Batch & Streaming Pipelines · Cloud Data Migration</h3>
+
+<p align="center">
+  <a href="https://arjun-m-101.github.io/"><img src="https://img.shields.io/badge/Portfolio-arjun--m--101.github.io-0D1117?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/arjun-m-327a7a1a5/"><img src="https://img.shields.io/badge/LinkedIn-Arjun%20M-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <img src="https://img.shields.io/badge/AWS-Certified%20Cloud%20Practitioner-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS Certified Cloud Practitioner"/>
+</p>
 
 ---
 
 ## 🙋‍♂️ About Me
 
-- 👨‍💻 **On the Job:** Managing the extraction side of an active Mainframe (Db2 z/OS)-to-AWS Cloud migration - successfully shipped clean data across 400+ tables.
-- 🧪 **Latest Build:** **SpecFlow** (🔒 private repo, walkthrough on **[my portfolio](https://arjun-m-101.github.io/)**) - an **AI-assisted, human-approved pipeline builder**. Drop a file or connect a live feed; it profiles every field, proposes cleaning steps and business metrics, asks only where a wrong guess would be costly, and runs the approved spec into Silver, Gold and Quarantine tables with an auto-generated dashboard. The AI only writes a validated JSON spec, never code that runs. One spec runs as **batch, streaming or hybrid** on **DuckDB**, **Spark Structured Streaming on Kafka**, or **Apache Iceberg on AWS**. **105 tests** (4 on real Spark + Kafka), green in GitHub Actions; the AWS run is next.
-- 🏗️ **Earlier Builds:** Shipped **[Connected-Car Telemetry on AWS](https://github.com/Arjun-M-101/connected-car-telemetry-aws)** - an IoT pipeline for simulated vehicle sensors (tyre pressure, pedals, fuel) on a live AWS account, upgraded from a proof of concept to a **production architecture (v5.0)**: IoT Core (MQTT, one X.509 certificate per vehicle) → one rule → an encrypted **Kinesis Data Stream** (ordered per car, 24 h replay) feeding Data Firehose (validation Lambda, **Parquet** in S3 → Glue → Athena) and a **state Lambda** (DynamoDB latest state where the newest *valid* reading wins, SNS low-tyre alerts with cool-down and hysteresis), plus offline detection, a dead-letter queue, 11 CloudWatch alarms and an AI chatbot that can only run fixed read-only queries. **Load-tested** (6,000 of 6,000 readings, 0 errors, latest state p95 4.1 s) and **resilience-tested** (11 of 11 checks: late, duplicate, wrong-clock and impossible readings), 109 tests and CI, one CloudFormation template; fixed **14 real issues** across seven live-tested versions. Before that, shipped **[YouTube Lakehouse](https://github.com/Arjun-M-101/youtube-lakehouse)** - a fully AWS-native batch lakehouse (S3 → Lambda → Step Functions → Glue/Spark → Redshift Serverless → QuickSight), 100% Terraform-managed, tested, and torn down on demand to control cost. Gold also lands as a genuine **Apache Iceberg** table (ACID + time-travel queries via Athena), written independently of the live Redshift/dbt/QuickSight path. Deployed against a live AWS account end-to-end - diagnosed and fixed **12 real production issues** along the way, including IAM, VPC/PrivateLink networking, Terraform state, data-quality, schema-drift, and incremental-loading problems.
-- 🌱 **The Transition:** Fusing 3 years of deep enterprise database infrastructure experience with modern engineering tools to architect scalable, high-performance data systems.  
-- 🛠️ Passionate about building scalable, reliable data pipelines that turn raw data into actionable insights.
-- 👯 Open to collaborating on **Data Engineering & Open Source projects**
-- 👨‍💻 Explore my work here:  --> **[My Portfolio](https://arjun-m-101.github.io/)** 
-- 📫 Reach me at **arjunmpec101@gmail.com**  
-- ⚡ Fun fact: **I debug pipelines the way I play games - with persistence and strategy**  
+- 👨‍💻 **Data Engineer at Kyndryl** (3+ years). I build and run data pipelines on AWS: batch lakehouses, real-time streaming, and large-scale cloud data migration.
+- 🚚 **On the job:** I own the extract stage of a live Mainframe (Db2 z/OS) → AWS data migration: **400+ production tables** unloaded (EBCDIC-to-ASCII, packed-decimal and partition handling), a date-format fix that became the template for every later wave, a direct z/Unix-to-S3 route (**430+ MB batches at ~70 Mbps, up to 9.5M+ rows**), and row-count reconciliation at source, file and target.
+- 🏗️ **Pipelines I've designed and built on AWS:** an **event-driven batch lakehouse** (Terraform, Step Functions, Glue/PySpark, Redshift Serverless, dbt, Apache Iceberg) with a data-quality gate and incremental loads, and a **production-grade IoT streaming platform** (IoT Core, Kinesis, Firehose, Lambda, DynamoDB, Athena), load- and resilience-tested on a live AWS account.
+- ✅ **How I build:** land raw data untouched, quarantine bad rows with a reason (never drop silently), make reloads idempotent, and put every pipeline behind tests and CI. Infrastructure as code, torn down when idle.
+- 🏅 **Kyndryl Eminence Award** for data governance and system availability · **AWS Certified Cloud Practitioner** · preparing for **AWS Certified Data Engineer – Associate**.
+- 👯 Open to collaborating on **data engineering and open-source projects**.
+- 🌐 Projects, evidence and write-ups: **[my portfolio](https://arjun-m-101.github.io/)**
+- 📫 **arjunmpec101@gmail.com**
+- ⚡ Fun fact: **I debug pipelines the way I play games: with persistence and strategy.**
 
 ---
 
@@ -108,7 +114,7 @@
       </table>
     </td>
     <td align="center" valign="top" width="50%">
-      <h3 align="center">Cloud & DevOps</h3>
+      <h3 align="center">Cloud, IaC & DevOps</h3>
       <table align="center" border="0">
         <tr>
           <td>
@@ -141,19 +147,7 @@
 
 ## 📂 Featured Projects
 
-- 🧪 **SpecFlow (AI-Assisted, Human-Approved Pipeline Builder)** 🔒 *Private repo · walkthrough and evidence on **[my portfolio](https://arjun-m-101.github.io/)*** 🆕 *Latest Build*  
-  Drop a file or connect a live feed. SpecFlow profiles every field, proposes cleaning steps and business metrics, and asks only where a wrong guess would be costly. A person approves the plan, and a tested engine runs it into **Silver, Gold and Quarantine** tables plus an auto-generated dashboard.
-  * **The AI plans, the engine executes:** The planner (rules, optionally improved by **Gemini, Bedrock or Claude** through tool use) only returns a **JSON spec** from a frozen catalog of **22 operations**; it sees a masked profile and never writes code that runs. Every plan is checked for schema, column references and SQL safety, then dry-run, with the rules plan as the fallback
-  * **Asks instead of guessing:** Business metrics, dedupe keys and personal-data handling become questions with options; nothing runs until a person approves the spec
-  * **One spec, every engine:** The same approved spec compiles to **DuckDB, Athena and Spark SQL** and runs as **batch**, **micro-batch streaming** (watermark + dead letter) or **hybrid** (backfill, then the live feed), merging on the business key so replays never duplicate
-  * **Streaming at scale:** **Spark Structured Streaming on Kafka** (Amazon MSK or Kinesis on AWS) with an exact layer that **MERGEs into Iceberg** and survives a crash, plus a live layer with an event-time watermark and RocksDB state - a crashed batch replayed merged 206 rows and added **0 new rows**
-  * **Every row accounted for:** Each run reconciles rows in = clean + quarantined + malformed; failing error-level checks block publishing, and every rejected row keeps a reason code. On real Kaggle YouTube data: **78,301 rows in = 73,357 clean + 4,944 quarantined**
-  * **Lineage, catalog & cost:** Column-level lineage in a Lineage tab and as **OpenLineage** events, notes written to the **Glue Data Catalog**, personal-data columns tagged for **Lake Formation**, and the cost of each AWS run measured
-  * **Web app:** FastAPI app for plan review, dry runs, runs and reconciliation, the dashboard, live streams and lineage, with a light/dark theme
-  * **Testing & CI:** **105 tests** - 101 pytest (including 6 eval datasets) plus 4 on real **Spark 3.5 + Kafka** - with ruff, the eval harness and `terraform validate`, green in **GitHub Actions** on every push. AWS infrastructure is **Terraform**; the live AWS run is the next phase
-  * Real issues found and fixed along the way: Gemini plans arriving with missing parameters (caught by the validator every time), real Kaggle CSVs breaking auto-detection (fixed with a parsing fallback ladder), Spark misreading SQL-escaped quotes in date formats, and a crash-replay test that left a stale checksum file
-
-- 🚗 **[Connected-Car Telemetry on AWS (IoT Streaming Pipeline)](https://github.com/Arjun-M-101/connected-car-telemetry-aws)**  🔥 *Flagship Project*  
+- 🚗 **[Connected-Car Telemetry on AWS (IoT Streaming Pipeline)](https://github.com/Arjun-M-101/connected-car-telemetry-aws)**  🔥 *Flagship Project · Latest Build*  
   End-to-end **IoT telemetry pipeline** for connected cars on a live AWS account, upgraded in **v5.0** from a proof of concept to a **production architecture**: simulated vehicle sensors (tyre pressure, accelerator/clutch pedals, fuel level and efficiency) → **AWS IoT Core** → an encrypted **Kinesis Data Stream** → history, real-time state, alerts and an AI chatbot, all deployed from **one CloudFormation template** (44 resources).
   * **Device ingestion & identity:** Cars publish over **MQTT/TLS** to `vehicles/<id>/telemetry`; **one X.509 certificate and IoT policy per vehicle**, so a car can publish only to its own topic (spoofing test rejected by AWS IoT). **One IoT rule** takes the vehicle ID from the authenticated topic, never from the payload, and uses it as the stream's partition key
   * **Streaming backbone (v5.0):** **Kinesis Data Streams** keeps each car's readings in order, holds 24 h for replay and feeds two independent consumers; scales by shards or **ON_DEMAND**. Chosen over **Amazon MSK** (no VPC or always-on cluster, direct IoT rule action) and over Firehose Direct PUT, which caps near 1,000 requests/s per stream in ap-south-1
