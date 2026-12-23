@@ -173,7 +173,7 @@
   * **Testing & CI:** **109 pytest tests** (validation and state Lambdas against a fake DynamoDB that evaluates the real condition expressions, rule SQL, chatbot routing and injection attempts, device scripts) + **cfn-lint**, run by **GitHub Actions** on every push; one re-runnable `teardown.sh` deletes everything and verifies 18 resource types
   * Built in seven versions (v1 → v5.0), each deployed and tested on AWS; diagnosed and fixed **14 real issues** along the way - including an IoT rule that took the vehicle ID from the payload, a tear-down stuck on an old device certificate, unbounded chatbot answers after the load test, and Bedrock access errors - all documented with redacted evidence
 
-- 🏗️ **[YouTube Lakehouse (AWS-Native Batch Lakehouse)](https://github.com/Arjun-M-101/youtube-lakehouse)** 🔥 *Flagship Project*  
+- 🏗️ **[Event-Driven Batch Lakehouse on AWS](https://github.com/Arjun-M-101/event-driven-batch-lakehouse-on-aws)** 🔥 *Flagship Project*  
   End-to-end **AWS-native batch lakehouse** implementing the **Medallion Architecture (Bronze → Silver → Gold)** on a live AWS account, orchestrated top to bottom as infrastructure-as-code.
   * **Ingestion & orchestration:** S3 (lake) → Lambda (event trigger) → **Step Functions** (retries, DQ-gate branching, crawler polling, failure alerting)
   * **Transformation:** Two **AWS Glue (Spark)** jobs - Bronze→Silver validation/cleaning/dedup **with schema-drift detection**, and Silver→Gold aggregation with **full-refresh or opt-in incremental loading**
@@ -187,7 +187,7 @@
   * Diagnosed and fixed **12 real production issues** on a live AWS account - including IAM, Terraform state drift, VPC/PrivateLink networking (QuickSight and Glue Catalog access), DQ false positives, schema drift, and incremental-loading/orchestration issues - with the deployment and teardown lifecycle fully documented in-repo
 
 - 🗄️ **[YouTube Data Engineering Pipeline (Local Batch Processing)](https://github.com/Arjun-M-101/Youtube_DE_Project)**  
-The **local precursor** to YouTube Lakehouse above - same Medallion Architecture, built first on local/open-source tooling before the AWS-native rebuild.
+The **local precursor** to the Event-Driven Batch Lakehouse above - same Medallion Architecture, built first on local/open-source tooling before the AWS-native rebuild.
   - Orchestrated with **Apache Airflow (3.x)**  
   - Transformations with **Apache Spark**  
   - Data lake layers on **local filesystem** (Bronze/Silver/Gold)  
