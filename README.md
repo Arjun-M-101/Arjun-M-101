@@ -147,7 +147,7 @@
 
 ## 📂 Featured Projects
 
-- 🧪 **SpecFlow (AI-Assisted, Human-Approved Pipeline Builder)** 🔒 *Private repo · walkthrough and evidence on **[my portfolio](https://arjun-m-101.github.io/)*** 🆕 *Latest Build*  
+- 🧪 **SpecFlow (AI-Assisted, Human-Approved Pipeline Builder)** 🔒 *Private repo · **[Try it live](https://specflow-live.onrender.com/)** · walkthrough and evidence on **[my portfolio](https://arjun-m-101.github.io/)*** 🆕 *Latest Build*  
   Drop a file or connect a live feed. SpecFlow profiles every field, proposes cleaning steps and business metrics, and asks only where a wrong guess would be costly. A person approves the plan, and a tested engine runs it into **Silver, Gold and Quarantine** tables plus an auto-generated dashboard.
   * **The AI plans, the engine executes:** The planner (rules, optionally improved by **Gemini, Bedrock or Claude** through tool use) only returns a **JSON spec** from a frozen catalog of **22 operations**; it sees a masked profile and never writes code that runs. Every plan is checked for schema, column references and SQL safety, then dry-run, with the rules plan as the fallback
   * **Asks instead of guessing:** Business metrics, dedupe keys and personal-data handling become questions with options; nothing runs until a person approves the spec
@@ -158,6 +158,7 @@
   * **Web app:** FastAPI app for plan review, dry runs, runs and reconciliation, the dashboard, live streams and lineage, with a light/dark theme
   * **Testing & CI:** **124 tests** - 118 pytest (including 6 eval datasets) plus 6 on real **Spark 3.5 + Kafka** - with ruff, the eval harness and `terraform validate`, green in **GitHub Actions** on every push
   * **Live on AWS:** the full public Kaggle files give the same numbers as the local engine (73,357 clean + 4,944 quarantined) in **53 s on Athena** and **128 s on Glue Spark**; the **Kinesis** stream accounts for every event; 5 million benchmark rows take 181 s; **29 of 29 live checks** passed
+  * **Public live demo:** the real app on a free server with the DuckDB engine - private workspace per visitor, file uploads up to 5 MB, and one AI review per day after a GitHub sign-in (the first load after a quiet spell takes about a minute)
   * **CI/CD & teardown:** GitHub Actions plans with a read-only role, applies exactly that plan after a typed confirmation, runs the live checks and destroys the stack, then lists 18 resource types to prove nothing is left - with **no stored AWS keys** (OIDC)
   * Real issues found and fixed along the way: Gemini plans arriving with missing parameters (caught by the validator every time), real Kaggle CSVs breaking auto-detection (fixed with a parsing fallback ladder), Spark misreading SQL-escaped quotes in date formats, a crash-replay test that left a stale checksum file, Athena's limit of 100 partitions per query, and short Athena queries whose end the workflow noticed about a minute late (it now asks every second)
 
